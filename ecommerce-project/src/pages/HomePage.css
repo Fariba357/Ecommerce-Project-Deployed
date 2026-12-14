@@ -1,7 +1,10 @@
 .home-page {
   margin-top: 60px;
+  align-items: center;
 }
-
+img{
+  size: 10px;
+}
 .home-page .products-grid {
   display: grid;
 
