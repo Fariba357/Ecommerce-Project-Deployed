@@ -1,9 +1,9 @@
 import {Routes, Route} from 'react-router';
 import { useState, useEffect } from 'react';
+import { HomePage } from './pages/home/HomePage';
+import { CheckOutPage } from './pages/Checkout/CheckoutPage';
+import { OrdersPage } from './pages/orders/OrdersPage';
 import axios from 'axios';
-import { HomePage } from './pages/HomePage';
-import { CheckOutPage } from './pages/CheckoutPage';
-import { OrdersPage } from './pages/OrdersPage';
 import './App.css'
 
 function App() {
