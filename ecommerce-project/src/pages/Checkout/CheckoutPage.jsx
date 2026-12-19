@@ -5,7 +5,7 @@ import { PaymentSummary } from "./PaymentSummary";
 import "./checkout-header.css";
 import "./CheckoutPage.css";
 
-export function CheckOutPage({ cart }) {
+export function CheckOutPage({ cart , loadCart}) {
   const [deliveryOptions, setDeliveryOptons] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
@@ -15,11 +15,11 @@ export function CheckOutPage({ cart }) {
     let response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime")
         setDeliveryOptons(response.data);
 
-         response = axios.get("/api/payment-summary")
-      setPaymentSummary(response.data);
+         response = await axios.get("/api/payment-summary")
+         setPaymentSummary(response.data);
     }
     fetchCheckoutData();
-  }, []);
+  }, [cart]);
 
   return (
     <>
@@ -52,7 +52,7 @@ export function CheckOutPage({ cart }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} />
+          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart = {loadCart} />
 
           <PaymentSummary paymentSummary={paymentSummary} />
         </div>
