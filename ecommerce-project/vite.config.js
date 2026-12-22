@@ -7,11 +7,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://ecommerce-shopping-website-backend.onrender.com',
+        target: 'https://ecommerce-project-backend-777w.onrender.com',
         changeOrigin: true,
       },
       '/images': {
-        target: 'https://ecommerce-shopping-website-backend.onrender.com',
+        target: 'https://ecommerce-project-backend-777w.onrender.com',
         changeOrigin: true,
       }
     }
